@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prof. Rhuan Nunes · Cursos de KiCAD e Arduino, projetos de PCB e pesquisa em Educação em Engenharia</title>
+  <meta name="description" content="Prof. MSc. Rhuan Nunes: doutorando em Engenharia de Teleinformática e mestre em Engenharia Elétrica e de Computação pela UFC. Cursos de KiCAD, SimulIDE e Arduino na Udemy, projetos de placas de circuito pela RN Projects e pesquisa em tecnologias educacionais." />
+  <meta name="theme-color" content="#f4f3fc" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Prof. Rhuan Nunes · Do esquemático à placa de circuito" />
+  <meta property="og:description" content="Cursos de KiCAD, SimulIDE e Arduino, projetos de PCB pela RN Projects e pesquisa em Educação em Engenharia na UFC." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Monograma: um chip com "RN" -->
+    <symbol id="logo-chip" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M17 4v5M24 4v5M31 4v5M17 39v5M24 39v5M31 39v5M4 17h5M4 24h5M4 31h5M39 17h5M39 24h5M39 31h5" />
+      </g>
+      <rect x="9" y="9" width="30" height="30" rx="5" fill="currentColor" />
+      <path style="fill: var(--chip-ink, #fff)" d="M15.5 31V17h4.6c2.9 0 4.6 1.5 4.6 3.9 0 1.8-.9 3-2.5 3.6l2.9 6.5h-3.1l-2.6-6h-1.1v6Zm2.8-8.4h1.6c1.2 0 1.9-.6 1.9-1.6s-.7-1.6-1.9-1.6h-1.6ZM26.6 31V17h2.6l4.1 8.6V17h2.6v14h-2.5l-4.2-8.7V31Z" />
+      <circle cx="13.5" cy="13.5" r="1.4" style="fill: var(--chip-ink, #fff)" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.4v.1M12 17v-6.5M12 13.2c0-1.6 1-2.8 2.5-2.8S17 11.5 17 13.2V17" /></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6Z" /><path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h3" /></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3Z" /></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5Z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></g></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3Z" transform="translate(0 2)" /><path d="M14 6v2M14 10v2M14 14v2" stroke-linecap="round" transform="translate(0 2)" /></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" /></g></symbol>
+
+    <!-- Serviços RN Projects (40x40) -->
+    <symbol id="s-schematic" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h7l2-5 3 10 3-10 3 10 2-5h4" /><path d="M27 13v14M31 13v14M31 20h6" /><circle cx="3" cy="20" r="1.2" fill="currentColor" /></g></symbol>
+    <symbol id="s-board" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="32" height="26" rx="3" /><rect x="15" y="14" width="10" height="10" rx="1.5" /><path d="M15 17H9v-5M25 21h6l3 3M20 24v5M20 14v-3h6" /><circle cx="9" cy="11" r="1.4" /><circle cx="34" cy="25" r="1.4" /><circle cx="20" cy="29.5" r="1.4" /></g></symbol>
+    <symbol id="s-cube" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 4 35 12v16L20 36 5 28V12Z" /><path d="M5 12l15 8 15-8M20 20v16" /><path d="M11 21.5v3.5l4 2.2v-3.5Z" /></g></symbol>
+    <symbol id="s-gerber" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h15l7 7v25H9Z" /><path d="M24 4v7h7" /><path d="M14 18h6l3 3h4M14 24h4l2 2h7M14 30h13" /><circle cx="14" cy="18" r="1.3" /><circle cx="14" cy="24" r="1.3" /></g></symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="Prof. Rhuan Nunes, início">
+      <svg class="brand__mark" aria-hidden="true"><use href="#logo-chip" /></svg>
+      <span class="brand__name">Rhuan Nunes<small>Prof. MSc.</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#rn-projects">RN Projects</a>
+      <a href="#publicacoes">Publicações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--primary btn--sm header__cta" href="#cursos">Ver cursos</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero__fallback" aria-hidden="true"><svg><use href="#logo-chip" /></svg></div>
+      <ol class="layer-tags" aria-hidden="true">
+        <li>Substrato FR-4</li>
+        <li>Cobre</li>
+        <li>Máscara de solda</li>
+        <li>Serigrafia</li>
+        <li>Componentes</li>
+      </ol>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="dot"></span> Prof. MSc. Rhuan Nunes · Sobral, CE</p>
+          <h1 id="hero-title" class="h1">Do esquemático à placa de circuito, <em>passo a passo</em>.</h1>
+          <p class="hero__lead">Mestre em Engenharia Elétrica e de Computação e doutorando em Engenharia de Teleinformática pela UFC.<span class="lead-more"> Ensino KiCAD, SimulIDE e Arduino em cursos online, projeto placas de circuito pela RN Projects e pesquiso tecnologias para o ensino de engenharia.</span></p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#cursos">Ver os cursos <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a class="btn btn--ghost" href="#rn-projects">Projetar minha placa</a>
+          </div>
+          <ul class="hero__perks">
+            <li><svg aria-hidden="true"><use href="#i-star" /></svg><span><strong>4,5</strong> no curso de KiCAD<small>28 avaliações na Udemy</small></span></li>
+            <li><svg aria-hidden="true"><use href="#i-doc" /></svg><span><strong>15</strong> trabalhos publicados<small>periódicos e congressos</small></span></li>
+            <li><svg aria-hidden="true"><use href="#i-cap" /></svg><span><strong>UFC</strong> Sobral<small>pesquisa e docência</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="hero__hint" aria-hidden="true"><span></span>Role para ver a placa por dentro</p>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA DE INSTITUIÇÕES ============ -->
+    <div class="ticker" aria-label="Instituições e publicações">
+      <div class="ticker__track">
+        <ul>
+          <li>Universidade Federal do Ceará</li><li>IFCE · Campus Sobral</li><li>IEEE Access</li><li>Revista Brasileira de Informática na Educação</li><li>Simpósio Brasileiro de Automação Inteligente</li><li>IFSC</li><li>iRede · Programa Industr.IA</li><li>Congresso Brasileiro de Automática</li><li>Udemy</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Universidade Federal do Ceará</li><li>IFCE · Campus Sobral</li><li>IEEE Access</li><li>Revista Brasileira de Informática na Educação</li><li>Simpósio Brasileiro de Automação Inteligente</li><li>IFSC</li><li>iRede · Programa Industr.IA</li><li>Congresso Brasileiro de Automática</li><li>Udemy</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="container about__grid">
+        <div class="portrait" data-reveal>
+          <div class="portrait__frame" data-photo="assets/fotos/rhuan.jpg" data-alt="Prof. Rhuan Nunes">
+            <div class="portrait__art" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><use href="#logo-chip" /></svg>
+            </div>
+          </div>
+          <div class="portrait__card">
+            <p class="mono">NUNES, R. S.</p>
+            <p>Pesquisador no PPGETI · UFC</p>
+          </div>
+          <div class="portrait__tag mono">Sobral · CE</div>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow" data-reveal>Sobre</p>
+          <h2 id="sobre-title" class="h2" data-reveal>Engenharia, matemática e sala de aula <em>no mesmo circuito</em>.</h2>
+          <p class="section__lead" data-reveal>Rhuan da Silva Nunes começou na Mecatrônica Industrial do IFCE e seguiu para o mestrado e o doutorado na UFC. Pesquisa tecnologias aplicadas à educação, metodologias ativas, inteligência artificial, sistemas embarcados e robótica educacional.</p>
+          <p data-reveal>Hoje é pesquisador e doutorando no Programa de Pós-Graduação em Engenharia de Teleinformática da UFC, pesquisador residente em IA no Programa Industr.IA (iRede) e faz estágio de docência em Cálculo Diferencial e Integral II e Cálculo Vetorial nos cursos de engenharia da UFC em Sobral. Também já deu aulas de robótica e programação no ensino fundamental e formou eletricistas em um curso do IFCE com o programa Ceará Sem Fome.</p>
+
+          <ul class="facts" data-reveal>
+            <li><strong>1º lugar</strong><span>Hackathon do Seminário Empreender 2018, SEBRAE Ceará</span></li>
+            <li><strong>Homenageado</strong><span>como ex-aluno da Mecatrônica Industrial no XI Encontro de Ex-Alunos do IFCE Sobral (2024)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <h3 class="h3 timeline__title" data-reveal>Formação</h3>
+        <ol class="timeline">
+          <li class="tl" data-reveal>
+            <span class="tl__year mono">2025 – atual</span>
+            <h4>Doutorado em Engenharia de Teleinformática</h4>
+            <p>Universidade Federal do Ceará</p>
+          </li>
+          <li class="tl" data-reveal>
+            <span class="tl__year mono">2023 – 2025</span>
+            <h4>Mestrado em Engenharia Elétrica e de Computação</h4>
+            <p>UFC · bolsista FUNCAP. Dissertação sobre revisões espaçadas e gamificação em Cálculo para Engenharia.</p>
+          </li>
+          <li class="tl" data-reveal>
+            <span class="tl__year mono">2024 – 2025</span>
+            <h4>Licenciatura em Matemática</h4>
+            <p>Centro Universitário Cidade Verde (UNICV)</p>
+          </li>
+          <li class="tl" data-reveal>
+            <span class="tl__year mono">2023 · 2025</span>
+            <h4>Especializações</h4>
+            <p>Tecnologias para a Educação Profissional e Tecnológica (IFSC) e Currículo e Prática Docente nos Anos Iniciais (UFPI)</p>
+          </li>
+          <li class="tl" data-reveal>
+            <span class="tl__year mono">2016 – 2023</span>
+            <h4>Tecnologia em Mecatrônica Industrial</h4>
+            <p>Instituto Federal do Ceará, Campus Sobral</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CURSOS ============ -->
+    <section class="section courses" id="cursos" aria-labelledby="cursos-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Cursos online</p>
+          <h2 id="cursos-title" class="h2" data-reveal>Aprenda a simular, desenhar e <em>prototipar</em> circuitos.</h2>
+          <p class="section__lead" data-reveal>Videoaulas na Udemy com e-book de apoio. Você monta cada circuito no simulador antes de levar para a placa.</p>
+        </header>
+
+        <div class="course-grid">
+          <article class="course course--featured">
+            <div class="course__cover" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="course__art">
+                <rect x="20" y="22" width="280" height="136" rx="12" class="ca-board" />
+                <path class="ca-trace" d="M60 60h50l20 20h40M60 120h70l20-20h20M210 80h40M210 100h20l20 20h20M140 140v-20" />
+                <rect x="170" y="62" width="40" height="56" rx="4" class="ca-chip" />
+                <circle cx="60" cy="60" r="6" class="ca-pad" /><circle cx="60" cy="120" r="6" class="ca-pad" /><circle cx="250" cy="80" r="6" class="ca-pad" /><circle cx="270" cy="120" r="6" class="ca-pad" /><circle cx="140" cy="140" r="6" class="ca-pad" />
+                <text x="36" y="44" class="ca-label">KiCAD · PCB</text>
+              </svg>
+              <span class="course__badge"><svg aria-hidden="true"><use href="#i-star" /></svg> 4,5 · 28 avaliações</span>
+            </div>
+            <div class="course__body">
+              <p class="course__meta mono">3 h de vídeo · 14 aulas · e-book · 79 alunos</p>
+              <h3 class="h3">KiCAD 7.0 e Simul IDE: design de PCBs e simulações</h3>
+              <p>Construa circuitos no SimulIDE e leve o projeto para o KiCAD: esquemático, layout e placa de circuito impresso.</p>
+              <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Simulação de circuitos no SimulIDE</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Esquemáticos e design de PCBs no KiCAD</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>LEDs, buzzer, display de 7 segmentos, LCD 16x2, teclado matricial e sensor LM35</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Códigos de Arduino explicados</li>
+              </ul>
+              <div class="course__foot">
+                <a class="btn btn--primary" data-link="udemyKicad" href="#cursos">Garantir com desconto <svg aria-hidden="true"><use href="#i-ext" /></svg></a>
+                <p class="coupon"><svg aria-hidden="true"><use href="#i-ticket" /></svg><span><span>Cupom do professor: <strong>R$&nbsp;25</strong></span><small>link com cupom aplicado, sujeito à validade na Udemy</small></span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="course">
+            <div class="course__cover course__cover--alt" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="course__art">
+                <path class="ca-wire" d="M40 90h40v-36h60M140 54h40M180 54v72h-40M140 126H80V90" />
+                <path class="ca-resistor" d="M180 72l8 4-16 6 16 6-16 6 16 6-8 4" />
+                <path class="ca-led" d="M128 114l12 12-12 12Z M140 114v24" />
+                <path class="ca-arrow" d="M148 108l10-10M152 98h6v6" />
+                <rect x="210" y="40" width="74" height="100" rx="8" class="ca-uno" />
+                <text x="247" y="96" class="ca-label ca-label--c">MCU</text>
+                <circle cx="40" cy="90" r="5" class="ca-pad" />
+                <text x="34" y="44" class="ca-label">SimulIDE</text>
+              </svg>
+              <span class="course__badge course__badge--soft">Para iniciantes</span>
+            </div>
+            <div class="course__body">
+              <p class="course__meta mono">1 h 09 de vídeo · 8 aulas · e-book</p>
+              <h3 class="h3">Eletrônica com Arduino: simulações de circuitos</h3>
+              <p>Primeiros passos em eletrônica com o SimulIDE, sem precisar comprar componentes para começar.</p>
+              <ul class="checks">
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Download e apresentação do SimulIDE</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Circuitos eletrônicos básicos, montados e analisados</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg>Breve introdução ao Arduino e à sua linguagem</li>
+              </ul>
+              <div class="course__foot">
+                <a class="btn btn--ghost" data-link="udemyArduino" href="#cursos">Ver na Udemy <svg aria-hidden="true"><use href="#i-ext" /></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- O caminho da placa -->
+        <div class="path" aria-labelledby="path-title">
+          <h3 id="path-title" class="h3 path__title" data-reveal>O caminho que você percorre</h3>
+          <div class="path__track">
+            <svg class="path__wire" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+              <path class="path__base" d="M0 10H1000" />
+              <path class="path__live" d="M0 10H1000" />
+            </svg>
+            <ol class="path__steps">
+              <li class="step"><span class="step__pad mono">01</span><h4>Simular</h4><p>Monte e teste o circuito no SimulIDE.</p></li>
+              <li class="step"><span class="step__pad mono">02</span><h4>Esquematizar</h4><p>Passe o circuito para o esquemático do KiCAD.</p></li>
+              <li class="step"><span class="step__pad mono">03</span><h4>Rotear</h4><p>Posicione os componentes e desenhe as trilhas da PCB.</p></li>
+              <li class="step"><span class="step__pad mono">04</span><h4>Fabricar</h4><p>Confira a placa em 3D e gere os Gerbers.</p></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Oficinas presenciais -->
+        <div class="workshops" data-reveal>
+          <div>
+            <p class="eyebrow">Também presencial</p>
+            <h3 class="h3">Oficinas e cursos de extensão</h3>
+            <p>Oficinas de confecção de PCBs na ExpoIoT e na SEEC (2024), o minicurso “Construindo Circuitos: SimulIDE e KiCAD” (2023) e o Curso de Auxiliar de Eletricista do IFCE (2025).</p>
+          </div>
+          <a class="btn btn--ghost" href="#contato" data-topic="Oficina ou palestra">Levar uma oficina para sua instituição <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RN PROJECTS ============ -->
+    <section class="section rnp" id="rn-projects" aria-labelledby="rnp-title">
+      <div class="rnp__bg" aria-hidden="true"></div>
+      <div class="container">
+        <header class="rnp__head">
+          <div class="rnp__logo" data-reveal aria-label="RN Projects" role="img">
+            <span class="rnp__rn">RN</span><span class="rnp__word">PROJECTS</span>
+          </div>
+          <h2 id="rnp-title" class="h2" data-reveal>Placa de circuito eletrônico, <em>do esquema ao Gerber</em>.</h2>
+          <p class="section__lead" data-reveal>A RN Projects é o serviço de projeto de placas do Prof. Rhuan. Você traz a ideia ou o circuito e recebe o projeto pronto para fabricar.</p>
+        </header>
+
+        <div class="sv-grid">
+          <article class="sv"><svg aria-hidden="true"><use href="#s-schematic" /></svg><span class="sv__n mono">01</span><h3>Esquemas eletrônicos</h3><p>Desenvolvimento do esquemático do circuito, com os componentes e as ligações definidos.</p></article>
+          <article class="sv"><svg aria-hidden="true"><use href="#s-board" /></svg><span class="sv__n mono">02</span><h3>Circuitos eletrônicos</h3><p>Produção do circuito: posicionamento dos componentes e roteamento das trilhas da placa.</p></article>
+          <article class="sv"><svg aria-hidden="true"><use href="#s-cube" /></svg><span class="sv__n mono">03</span><h3>3D das PCBs</h3><p>Modelo 3D da placa montada para conferir encaixe, componentes e acabamento antes de fabricar.</p></article>
+          <article class="sv"><svg aria-hidden="true"><use href="#s-gerber" /></svg><span class="sv__n mono">04</span><h3>Gerbers das PCBs</h3><p>Geração dos arquivos Gerber, o formato que os fabricantes de placas pedem.</p></article>
+        </div>
+
+        <div class="rnp__cta" data-reveal>
+          <p>Tem um protótipo, TCC ou projeto de pesquisa que precisa virar placa?</p>
+          <a class="btn btn--light" href="#contato" data-topic="Projeto de PCB">Pedir orçamento do projeto <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICAÇÕES ============ -->
+    <section class="section pubs" id="publicacoes" aria-labelledby="pubs-title">
+      <div class="container pubs__grid">
+        <header class="pubs__head">
+          <p class="eyebrow" data-reveal>Pesquisa</p>
+          <h2 id="pubs-title" class="h2" data-reveal>Pesquisa que <em>volta para a sala de aula</em>.</h2>
+          <p class="section__lead" data-reveal>Gamificação, revisões espaçadas, Moodle e plataformas didáticas para o ensino de engenharia, além de IoT, LoRaWAN e visão computacional.</p>
+          <dl class="stats" data-reveal>
+            <div><dt>Produções bibliográficas</dt><dd data-count="15">15</dd></div>
+            <div><dt>Produções técnicas</dt><dd data-count="20">20</dd></div>
+            <div><dt>Artigos em periódicos</dt><dd data-count="6">6</dd></div>
+          </dl>
+          <p class="pubs__src">Fonte: Currículo Lattes.</p>
+          <div class="pubs__links" data-reveal>
+            <a class="link" data-link="lattes" href="#publicacoes">Currículo Lattes <svg aria-hidden="true"><use href="#i-ext" /></svg></a>
+            <a class="link" data-link="scholar" href="#publicacoes">Google Scholar <svg aria-hidden="true"><use href="#i-ext" /></svg></a>
+          </div>
+        </header>
+
+        <div class="pubs__list">
+          <div class="filters" role="group" aria-label="Filtrar publicações">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-filter="journal" aria-pressed="false">Periódicos</button>
+            <button type="button" class="chip" data-filter="conf" aria-pressed="false">Congressos</button>
+            <button type="button" class="chip" data-filter="product" aria-pressed="false">Produtos</button>
+          </div>
+          <ul class="pub-list">
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2026</span><div><p class="pub__venue">IEEE Access</p><h3>Mitigating Knowledge Decay in Engineering Calculus Through Spaced Repetition and Active Learning</h3><p class="pub__authors">Nunes, R. S.; Salustiano, A. F.; Lima, K. M.; Nascimento, J. C.</p></div></li>
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2026</span><div><p class="pub__venue">Revista Brasileira de Informática na Educação (RBIE)</p><h3>Aprendizagem Baseada em Jogos no Ensino de Matemática em Cursos de Engenharia: Uma Revisão Sistemática da Literatura</h3><p class="pub__authors">Nunes, R. S.; Sena, A. M. S.; Mesquita, F. W. P.; Lima, K. M.; Teixeira, V. S. C.; Nascimento, J. C.</p></div></li>
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2026</span><div><p class="pub__venue">Revista Brasileira de Informática na Educação (RBIE)</p><h3>Gamificação como Estratégia de Ensino de Matemática no Ensino Fundamental I: Uma Revisão de Literatura</h3><p class="pub__authors">Lima, K. M.; Nunes, R. S.; Salustiano, A. F.; Nascimento, J. C.</p></div></li>
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2025</span><div><p class="pub__venue">Revista de Informática Teórica e Aplicada (RITA)</p><h3>A Novel Brazilian Dataset for Automatic Detection of Psyllid Attacks in Guava</h3><p class="pub__authors">Mesquita, I. M.; Moreira, L. F. R.; Nunes, R. S.; Paula Júnior, I. C.</p></div></li>
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2024</span><div><p class="pub__venue">Revista Brasileira de Informática na Educação (RBIE)</p><h3>Aplicação do Moodle em metodologias ativas para alavancar o desempenho em disciplinas de cálculo</h3><p class="pub__authors">Magalhães, G. R. R.; Nunes, R. S.; Salustiano, A. F.; Lima, K. M.; Nascimento, J. C.</p></div></li>
+            <li class="pub" data-kind="journal"><span class="pub__year mono">2024</span><div><p class="pub__venue">Journal of Communication and Information Systems (JCIS)</p><h3>Optical Power Measurements in Passive Fiber Optic Networks Using the LoRaWAN Protocol</h3><p class="pub__authors">Nascimento, D. F.; Costa, I. R. A.; Nunes, R. S.; Nascimento, J. C.</p></div></li>
+            <li class="pub" data-kind="conf"><span class="pub__year mono">2024</span><div><p class="pub__venue">Brazilian Symposium on Robotics (SBR) e Workshop on Robotics in Education (WRE), IEEE</p><h3>Educational Assistant Robot for Strengthening Children's Learning Using IoT</h3><p class="pub__authors">Mesquita, I. M.; Nunes, R. S.; Lima, K. M.; Salustiano, A. F.; Silva, W. S.; Paula Júnior, I. C.</p></div></li>
+            <li class="pub" data-kind="conf"><span class="pub__year mono">2024</span><div><p class="pub__venue">Brazilian Symposium on Computing Systems Engineering (SBESC)</p><h3>Enabling Water Management System for Agriculture Using a Low Cost Approach</h3><p class="pub__authors">Mesquita, I. M.; Alves, S. F.; Nunes, R. S.; Albuquerque, L. T.; Aragão, F. A. P.; Moreira, L. F. R.; Paula Júnior, I. C.</p></div></li>
+            <li class="pub" data-kind="conf"><span class="pub__year mono">2023</span><div><p class="pub__venue">XVI Simpósio Brasileiro de Automação Inteligente (SBAI)</p><h3>Módulo Educacional para Acionamento Local e Remoto de Motores</h3><p class="pub__authors">Nunes, R. S.; Sousa, H. P. V. O.; Victor, C. A.; Alves, S. F.; Olivindo, J. A. S.</p></div></li>
+            <li class="pub" data-kind="conf"><span class="pub__year mono">2023</span><div><p class="pub__venue">XVI Simpósio Brasileiro de Automação Inteligente (SBAI)</p><h3>Plataforma Didática Interativa para Práticas Interdisciplinares em Cursos de Engenharia</h3><p class="pub__authors">Nunes, R. S.; Alves, S. F.; Victor, C. A.; Aragão, F. A. P.</p></div></li>
+            <li class="pub" data-kind="conf"><span class="pub__year mono">2022</span><div><p class="pub__venue">XXIV Congresso Brasileiro de Automática (CBA)</p><h3>Módulo Didático para Acionamento e Controle de Velocidade de um Motor CC para Práticas Interdisciplinares em Cursos de Engenharias</h3><p class="pub__authors">Sousa, H. P. V. O.; Nunes, R. S.; Silva, A. K. G.; Aragão, F. A. P.; Albuquerque, L. T.</p></div></li>
+            <li class="pub" data-kind="product"><span class="pub__year mono">2026</span><div><p class="pub__venue">Produto tecnológico · conjunto de dados</p><h3>Nematodes in Tomato Plants</h3><p class="pub__authors">Alves, S. F.; Nunes, R. S.; Mesquita, I. M.</p></div></li>
+            <li class="pub" data-kind="product"><span class="pub__year mono">2024</span><div><p class="pub__venue">Produto tecnológico · conjunto de dados</p><h3>Psyllid Attacks in Guava</h3><p class="pub__authors">Mesquita, I. M.; Moreira, L. F. R.; Nunes, R. S.; Paula Júnior, I. C.</p></div></li>
+            <li class="pub" data-kind="product"><span class="pub__year mono">2019</span><div><p class="pub__venue">Produto tecnológico</p><h3>Máquina geradora de filamentos para impressora 3D a partir de resíduos plásticos</h3><p class="pub__authors">Nunes, R. S.; Zanuto, R. S.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="container contact__grid">
+        <div class="contact__text">
+          <p class="eyebrow" data-reveal>Contato</p>
+          <h2 id="contato-title" class="h2" data-reveal>Vamos tirar seu circuito <em>do papel</em>?</h2>
+          <p class="section__lead" data-reveal>Dúvidas sobre os cursos, orçamento de placa, parcerias de pesquisa ou convite para oficina. Escreva aqui e a mensagem segue pelo Direct do Instagram.</p>
+          <ul class="channels" data-reveal>
+            <li><a data-link="instagram" href="#contato"><svg aria-hidden="true"><use href="#i-ig" /></svg><span><strong>@profrhuannunes</strong><small>Instagram</small></span></a></li>
+            <li><a data-link="linkedin" href="#contato"><svg aria-hidden="true"><use href="#i-in" /></svg><span><strong>rhuannunes</strong><small>LinkedIn</small></span></a></li>
+            <li><a data-link="lattes" href="#contato"><svg aria-hidden="true"><use href="#i-doc" /></svg><span><strong>Currículo Lattes</strong><small>CNPq</small></span></a></li>
+            <li><a href="#cursos"><svg aria-hidden="true"><use href="#i-play" /></svg><span><strong>Cursos na Udemy</strong><small>2 cursos</small></span></a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate data-reveal>
+          <fieldset class="topics">
+            <legend>Assunto</legend>
+            <label><input type="radio" name="assunto" value="Cursos" checked /><span>Cursos</span></label>
+            <label><input type="radio" name="assunto" value="Projeto de PCB" /><span>Projeto de PCB</span></label>
+            <label><input type="radio" name="assunto" value="Pesquisa e parcerias" /><span>Pesquisa e parcerias</span></label>
+            <label><input type="radio" name="assunto" value="Oficina ou palestra" /><span>Oficina ou palestra</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="name" required placeholder="Como posso te chamar?" />
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensagem <small>(opcional)</small></label>
+            <textarea id="f-msg" name="mensagem" rows="4" placeholder="Conte o que você precisa: o circuito, a turma, o prazo..."></textarea>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit"><svg aria-hidden="true"><use href="#i-ig" /></svg> Enviar pelo Instagram</button>
+          <p class="form-note" role="status" aria-live="polite">A mensagem é copiada e o Direct abre em uma nova aba. É só colar e enviar.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#topo" aria-label="Prof. Rhuan Nunes, voltar ao topo">
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-chip" /></svg>
+          <span class="brand__name">Rhuan Nunes<small>Prof. MSc.</small></span>
+        </a>
+        <p class="footer__tag">Eletrônica, PCBs e tecnologias para o ensino de engenharia.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#sobre">Sobre</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#rn-projects">RN Projects</a>
+        <a href="#publicacoes">Publicações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="footer__contact">
+        <p><a data-link="instagram" href="#contato">@profrhuannunes</a></p>
+        <p><a data-link="linktree" href="#contato">linktr.ee/profrhuannunes</a></p>
+        <p class="footer__place"><svg aria-hidden="true"><use href="#i-pin" /></svg> Sobral · CE</p>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© <span id="year">2026</span> Rhuan Nunes. Todos os direitos reservados.</p>
+      <a class="credit" href="https://wesleymsqt.github.io/my-portfolio/" target="_blank" rel="noopener">Designed &amp; developed by <svg class="credit__logo" viewBox="3 -52 160 55" role="img" aria-label="wm"><path fill="currentColor" d="M18.6 0.9 17.7 0.1Q16.7 -10.7 15.7 -20Q14.6 -29.3 13.5 -38Q13.3 -40.1 12.7 -40.8Q12 -41.5 11 -41.5Q10 -41.5 8.7 -40.7Q7.4 -39.8 6 -38.4L4.8 -39.6Q8.3 -44.6 11.7 -47.1Q15 -49.6 18.4 -49.6Q22.2 -49.6 24.1 -47.5Q25.9 -45.4 26.2 -40.8Q26.8 -34.4 27.4 -26.5Q27.9 -18.7 28.3 -11Q32.9 -19.4 37.5 -28.6Q42.1 -37.9 46.9 -47.6H53Q53.4 -44.7 53.9 -39.8Q54.4 -34.9 54.9 -29.2Q55.3 -23.5 55.8 -18.1Q56.3 -12.6 56.7 -8.6Q60.2 -13.1 63 -16.8Q65.7 -20.5 68.5 -25.1Q70.1 -27.7 70.6 -30.3Q71.1 -32.9 70.1 -35.4L68.4 -39.8Q66.9 -43.9 68.8 -46.9Q70.6 -49.9 73.9 -49.9Q77.1 -49.9 78.7 -47.9Q80.2 -45.8 80.2 -42.6Q80.2 -40.3 79.2 -37.7Q78.1 -35 75.4 -30.2Q71.6 -23.5 65.6 -15.6Q59.6 -7.7 52.1 0.2L46.2 0.9L45.3 0.1Q44.5 -7.7 43.8 -15.1Q43 -22.5 41.9 -31.4Q38.2 -23.6 33.8 -15.2Q29.3 -6.9 24.9 0.2ZM87.6 0 75.4 0.7 74.6 0 82.3 -36.8Q83.2 -40.8 79.5 -42.3L77.7 -43.2L77.9 -44.2L96.5 -49.7L97.4 -48.8L95.3 -38Q100.4 -43.3 105.7 -46.5Q111 -49.6 115.6 -49.6Q118.8 -49.6 120.9 -47.7Q123 -45.7 123 -41.6Q123 -40.7 122.9 -39.8Q122.8 -38.9 122.7 -37.9Q127.7 -43.3 132.8 -46.5Q138 -49.6 142.7 -49.6Q145.9 -49.6 147.9 -47.7Q150 -45.7 150 -41.6Q150 -39.5 149.6 -37.2Q149.2 -35 148.6 -32.6L143.4 -11.2Q143 -9.6 142.7 -8.5Q142.4 -7.4 142.4 -6.6Q142.4 -4.5 144.1 -4.5Q145.6 -4.5 147.5 -5.8Q149.3 -7 151.5 -9.2L152.5 -8.2Q151.1 -6 148.8 -3.8Q146.5 -1.5 143.4 0Q140.4 1.5 136.6 1.5Q133.3 1.5 131.5 -0.1Q129.7 -1.6 129.7 -4.4Q129.7 -6.5 130.2 -8.8Q130.7 -11 131.4 -13.4L135.5 -30.3Q136.1 -32.9 136.6 -35.1Q137 -37.3 137 -38.7Q137 -42.2 133.8 -42.2Q129.2 -42.2 122.2 -35.3Q122.1 -35.1 122 -34.9Q122 -34.6 122 -34.3L119.2 -21.3Q118.1 -16 117.1 -10.7Q116.1 -5.4 115 0L102.9 0.7L102.1 0L108.8 -31.7Q109.2 -33.7 109.5 -35.5Q109.8 -37.2 109.8 -38.5Q109.8 -41.8 106.8 -41.8Q101.7 -41.8 94.8 -35.3L91.7 -21.3Q90.6 -16 89.6 -10.7Q88.6 -5.4 87.6 0Z"/><circle cx="152" cy="-5.5" r="7" fill="#ffb36b"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="dm-float" data-link="instagramDM" href="#contato" aria-label="Mandar mensagem no Instagram">
+    <svg aria-hidden="true"><use href="#i-ig" /></svg>
+  </a>
+</body>
+</html>
