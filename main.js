@@ -2,7 +2,7 @@
    Prof. Rhuan Nunes · orquestração da página
    Three.js (cena) + GSAP/ScrollTrigger (timelines) + Lenis (scroll)
    ========================================================= */
-import { createBoardScene } from './scene.js';
+import { createMathScene, FUNCTIONS } from './scene.js';
 
 /* ---------- Configuração (troque aqui) ---------- */
 const CONFIG = {
@@ -59,9 +59,9 @@ if (CONFIG.photo) {
 let scene3d = null;
 const canvas = document.getElementById('scene');
 try {
-  scene3d = createBoardScene(canvas, { isMobile, lowPower, reducedMotion });
+  scene3d = createMathScene(canvas, { isMobile, lowPower, reducedMotion });
 } catch (err) {
-  console.warn('WebGL indisponível, usando o monograma estático.', err);
+  console.warn('WebGL indisponível, usando as fórmulas estáticas.', err);
   document.body.classList.add('no-webgl');
   canvas.remove();
 }
@@ -75,22 +75,27 @@ if (!reducedMotion) {
 }
 
 const hero = document.getElementById('hero');
-const tags = [...document.querySelectorAll('.layer-tags li')];
 let heroVisible = true;
 let pageVisible = !document.hidden;
 let needsRender = true;
 
-// Legendas seguem as camadas da placa quando ela se abre
-const placeTags = () => {
-  if (!scene3d || isMobile || window.innerWidth < 900) return;
-  const e = scene3d.explodeAmount();
-  const pts = scene3d.layerAnchors();
-  const vis = Math.max(0, Math.min(1, (e - 0.35) / 0.4));
-  tags.forEach((el, i) => {
-    const p = pts[i];
-    el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(p.y - 9).toFixed(1)}px, 0)`;
-    el.style.opacity = (vis * (i === 0 ? 0.85 : 1)).toFixed(3);
-  });
+// Legenda: mostra a equação da superfície que está na tela
+const eqCard = document.querySelector('.eq-card');
+const eqText = eqCard.querySelector('[data-eq]');
+const eqName = eqCard.querySelector('[data-eq-name]');
+const eqDots = [...eqCard.querySelectorAll('.eq-card__dots i')];
+let shownEq = 0;
+const updateCaption = () => {
+  if (!scene3d) return;
+  const i = scene3d.currentIndex();
+  if (i === shownEq) return;
+  shownEq = i;
+  eqText.textContent = FUNCTIONS[i].eq;
+  eqName.textContent = FUNCTIONS[i].name;
+  eqDots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+  eqCard.classList.remove('is-swap');
+  void eqCard.offsetWidth; // reinicia a animação
+  eqCard.classList.add('is-swap');
 };
 
 const tick = (time, deltaTime) => {
@@ -98,7 +103,7 @@ const tick = (time, deltaTime) => {
   if (!scene3d || !heroVisible || !pageVisible) return;
   if (reducedMotion && !needsRender) return; // render sob demanda
   scene3d.render(Math.min(deltaTime / 1000, 0.05));
-  placeTags();
+  updateCaption();
   needsRender = false;
 };
 gsap.ticker.add(tick);
@@ -129,7 +134,7 @@ if (!reducedMotion) {
   on(window, 'pointermove', onPointer, { passive: true });
   on(hero, 'pointerdown', (e) => {
     onPointer(e);
-    if (!e.target.closest('a, button')) scene3d?.pulse(1);
+    if (!e.target.closest('a, button')) { scene3d?.next(); needsRender = true; }
   }, { passive: true });
   on(document.documentElement, 'pointerleave', () => scene3d?.setPointer(0, 0));
 }
@@ -206,15 +211,15 @@ pathLive.style.strokeDashoffset = reducedMotion ? 0 : pathLen;
 if (reducedMotion) {
   steps.forEach((s) => s.classList.add('is-on'));
 } else {
-  // Intro: as camadas descem e a placa se monta
+  // Intro: a superfície sobe do plano e as fórmulas aparecem
   if (scene3d) {
     scene3d.rig.intro = 1;
-    gsap.to(scene3d.rig, { intro: 0, duration: 2.6, ease: 'power3.inOut', delay: 0.1 });
+    gsap.to(scene3d.rig, { intro: 0, duration: 2.2, ease: 'power3.out', delay: 0.15 });
   }
   gsap.from('.hero__content > *', { y: 36, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.09, delay: 0.2 });
-  gsap.from('.hero__perks li, .hero__hint', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.9 });
+  gsap.from('.hero__perks li, .eq-card', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.9 });
 
-  // Scroll do hero: a placa se abre em vista explodida e o texto sai
+  // Scroll do hero: a superfície passa pelas 4 funções enquanto o hero fica fixo
   ScrollTrigger.create({
     trigger: hero,
     start: 'top top',
@@ -225,10 +230,6 @@ if (reducedMotion) {
   gsap.to('.hero__inner', {
     yPercent: -16, opacity: 0, ease: 'none',
     scrollTrigger: { trigger: hero, start: '2% top', end: '30% top', scrub: true },
-  });
-  gsap.to('.hero__hint', {
-    opacity: 0, ease: 'none',
-    scrollTrigger: { trigger: hero, start: '1% top', end: '10% top', scrub: true },
   });
 
   // Revelação em lote
@@ -244,11 +245,10 @@ if (reducedMotion) {
     y: 50, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity',
     scrollTrigger: { trigger, start: 'top 85%', once: true },
   });
-  cascade('.course', '.course-grid');
   cascade('.sv', '.sv-grid');
   cascade('.pub', '.pub-list');
 
-  // Sinal correndo pelo caminho do curso
+  // Linha laranja correndo pelas etapas
   gsap.to(pathLive, {
     strokeDashoffset: 0, ease: 'none',
     scrollTrigger: {
@@ -271,10 +271,10 @@ if (reducedMotion) {
   });
 
   // Parallax leve nas capas dos cursos e no retrato
-  gsap.utils.toArray('.course__art, .portrait__art svg').forEach((art) => {
+  gsap.utils.toArray('.portrait__art svg, .method__formulas span').forEach((art) => {
     gsap.fromTo(art, { yPercent: 6 }, {
       yPercent: -6, ease: 'none',
-      scrollTrigger: { trigger: art.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+      scrollTrigger: { trigger: art.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
 }
@@ -294,7 +294,7 @@ on(form, 'submit', (e) => {
     note.textContent = 'Informe seu nome para continuar.';
     return;
   }
-  const lines = [`Olá, professor! Meu nome é ${nome}.`, `Assunto: ${fd.get('assunto')}`];
+  const lines = [`Olá, professor! Meu nome é ${nome}.`, `Preciso de: ${fd.get('assunto')}`, `Nível: ${fd.get('nivel')}`];
   const msg = String(fd.get('mensagem') || '').trim();
   if (msg) lines.push(msg);
   const text = lines.join('\n');

@@ -1,51 +1,55 @@
-# Engineering Educator · Prof. Rhuan Nunes
+# Math Teacher · Prof. Rhuan Nunes
 
 **[View live](https://wesleymsqt.github.io/landing-prof-rhuan/)**
 
-Landing page for **Prof. MSc. Rhuan Nunes**, a PhD student in Teleinformatics Engineering at the Federal University of Ceará (UFC, Sobral, Brazil) who teaches electronics and PCB design online, designs circuit boards under the **RN Projects** name and researches educational technology for engineering courses. The hero is a printed circuit board built in Three.js: it assembles itself layer by layer on load, and as you scroll it opens into an exploded view (FR-4 substrate, copper, solder mask, silkscreen and components) with a label on each layer.
+Landing page for **Prof. MSc. Rhuan Nunes**, a math teacher in Sobral (Ceará, Brazil) with a teaching degree in Mathematics, a master's from the Federal University of Ceará (UFC) and an ongoing PhD, whose research is about how engineering students learn Calculus. The page sells three things: **math lessons**, **help writing papers and undergraduate theses (TCC)**, and **proofreading academic work**. His electronics courses and PCB design service (RN Projects) appear as a short secondary section.
 
-The site copy is in Brazilian Portuguese. Every fact on the page comes from his public profiles: Currículo Lattes, his two Udemy course pages, his Linktree and his Instagram.
+The hero is a 3D math surface `z = f(x, y)` drawn like graph paper, with contour lines and an orange point tracing a path over it. While the hero is pinned, scrolling morphs it through four functions (a saddle, a damped wave, a product of sines and a Gaussian bell) and a card names the current equation. Clicking jumps to the next one. Handwritten formulas and wireframe solids orbit around it.
+
+The site copy is in Brazilian Portuguese. Facts come from his public profiles (Currículo Lattes, Udemy, Linktree, Instagram).
 
 | Desktop | Mobile |
 | --- | --- |
 | ![Hero on desktop](assets/preview-desktop.jpg) | ![Hero on mobile](assets/preview-mobile.jpg) |
 
-![Exploded view of the board while scrolling](assets/preview-exploded.jpg)
+![The surface after scrolling to the Gaussian](assets/preview-surface.jpg)
 
 ## Sections
 
-1. **Interactive 3D hero**: value proposition, "Ver os cursos" and "Projetar minha placa" buttons, and three highlights (4.5 rating on Udemy, 15 publications, UFC Sobral). The hero is pinned while the board opens.
-2. **Institutions ticker**: UFC, IFCE, IEEE Access, RBIE, SBAI, IFSC, iRede, CBA, Udemy.
-3. **About**: short bio, current roles, awards and an education timeline (PhD, MSc, Mathematics teaching degree, two specializations, Industrial Mechatronics).
-4. **Courses**: the two Udemy courses (KiCAD 7.0 + SimulIDE, and Electronics with Arduino), with the instructor's coupon link, a 4-step "simulate → schematic → route → fabricate" path drawn by scroll, and his in-person workshops.
-5. **RN Projects**: the PCB design service (schematics, circuit production, 3D models, Gerber files) on a solder-mask blue band.
-6. **Research**: counts from Lattes and a filterable list of journal papers, conference papers and technological products.
-7. **Contact**: topic picker and a form that writes the message for the visitor and opens his Instagram Direct, plus Instagram, LinkedIn, Lattes and course links.
+1. **Interactive 3D hero**: value proposition, "Quero aulas" and "Ajuda com meu TCC" buttons, three highlights and the live equation card.
+2. **Ticker**: degrees, journals and subjects.
+3. **How I can help**: math lessons (school to Calculus, olympiad prep), paper/TCC writing guidance, and proofreading, each linking to the contact form with the topic preselected.
+4. **Method**: spaced repetition, gamification and active learning, the subject of his master's research on Calculus for engineering.
+5. **Papers and theses**: why he is a good reviewer (15 publications, 10 ad hoc reviews, 21 thesis committees, all from Lattes), a 4-step process drawn by scroll, and an academic-integrity note ("guidance, not ghostwriting").
+6. **About**: bio and education timeline.
+7. **Research**: filterable list of journal papers, conference papers and technological products.
+8. **Also electronics**: the two Udemy courses (with the KiCAD coupon link) and RN Projects.
+9. **Contact**: topic, level and message, sent through Instagram Direct.
 
 ## Visual identity
 
-- **Palette:** lavender paper `#f4f3fc`, ink `#141533`, solder-mask blue `#1934b4` / `#2448d8`, signal lilac `#7b5ce8` / `#a48bff`, tin `#dfe3ee`, night `#11122e` footer.
-- **Typography:** Bricolage Grotesque (headings), IBM Plex Sans (body) and IBM Plex Mono (labels, silkscreen, metadata).
-- **Mark:** a chip with "RN" inside, drawn in SVG (`assets/favicon.svg`, inline `#logo-chip`). The RN Projects lockup is set in type, not a copy of the original logo.
-- **3D metaphor:** the board as the thing he teaches and builds, opened up like a lesson. The light, blue-and-violet look follows the user's references (education sites with soft purple accents and a royal-blue "Placa de Circuito" post from his Instagram).
+- **Palette:** graph-paper white `#f7f6fd`, navy `#10154d` / ink `#0f1446`, electric violet `#5b34e6`, orange `#ff7a1a` (`#c4500a` for orange text), from the user's math-tutor references.
+- **Typography:** Outfit (headings), DM Sans (body) and Caveat for handwritten formulas, years and step numbers.
+- **Details:** graph-paper grid backgrounds, a hand-drawn orange underline, cards with offset solid shadows, orange and violet circles.
+- **Mark:** "RN" with an orange superscript ², in SVG (`assets/favicon.svg`, inline `#logo-mark`).
 
 ## Techniques
 
-- Fully procedural scene (no GLB). Footprints, traces and vias are defined once in `scene.js` and drawn into three canvas textures (copper, solder mask with pad openings, silkscreen), so every layer lines up.
-- Traces are routed as 45° fan-outs from a QFP-32 to two pin headers, eight 0805 resistors, four LEDs, a USB connector, a crystal and a regulator, with thicker power traces and a ground ring.
-- Signal pulses: ribbons along every trace with a shader that moves bright heads by cumulative length; a click or tap in the hero boosts them and flashes the LEDs.
-- Components use shared geometries and `InstancedMesh` (QFP legs, header pins, resistor and capacitor bodies, end caps). Metals get reflections from a `RoomEnvironment` PMREM.
-- Intro: the layers fall into place one after another. Scroll: the hero is a sticky stage; ScrollTrigger progress drives the exploded view, the camera tilt and a `setViewOffset` that moves the board from beside the text to the center. HTML labels follow each layer through `Vector3.project`.
-- Lenis synced with ScrollTrigger and a single render loop on `gsap.ticker`.
+- Fully procedural scene (no GLB). The surface is a `PlaneGeometry` displaced in a vertex shader; the four functions live in GLSL and blend with `mix()`, so morphing costs nothing on the CPU.
+- The fragment shader draws the graph-paper grid and contour lines with `fwidth()` (crisp at any distance), colors by height (navy → violet → orange) and fades the edges.
+- The orange point follows a Lissajous curve and reads the height from the same functions in JS, with a trail line.
+- Formulas are canvas sprites with a small parser for `^{}` and `_{}`; they are redrawn once the Caveat web font loads, and fade out where they would cross the hero text.
+- Wireframe solids use `EdgesGeometry` plus a faint fill.
+- The hero is a sticky stage: ScrollTrigger progress drives the function index; the equation card updates from `currentIndex()`. Lenis is synced with ScrollTrigger on a single `gsap.ticker` loop.
 
 ## Performance and accessibility
 
-- `pixelRatio` capped at 2 (1.5 on mobile or on CPUs with 4 cores or fewer); in lite mode no antialiasing, smaller layer textures and fewer curve segments; no shadow maps (a gradient plane fakes the contact shadow).
+- `pixelRatio` capped at 2 (1.5 on mobile or 4-core CPUs); lite mode halves the surface resolution and shows fewer formulas and solids.
 - Rendering pauses when the hero leaves the viewport or the tab is hidden.
-- `prefers-reduced-motion`: no Lenis, no pinning, no intro or scroll animation, and the board renders only when something changes.
-- Static chip mark as a fallback when WebGL is unavailable.
-- `dispose()` of geometries, materials, textures, environment map and renderer, `ScrollTrigger.kill()` and `lenis.destroy()` on `pagehide`.
-- All text is real HTML. The publication filters are buttons with `aria-pressed`; the form and topic picker work with the keyboard.
+- `prefers-reduced-motion`: no Lenis, no pinning, no animation; the surface is static and renders only on demand.
+- Static formulas as a fallback when WebGL is unavailable.
+- `dispose()` of geometries, materials, textures and renderer, `ScrollTrigger.kill()` and `lenis.destroy()` on `pagehide`.
+- All text is real HTML; filters and form work with the keyboard; the equation card is an `aria-live` region.
 
 ## Content to fill in
 
@@ -53,18 +57,17 @@ Everything to edit is in [`main.js`](main.js) (`CONFIG`) and [`index.html`](inde
 
 | What | Where | Status |
 | --- | --- | --- |
-| Photo | `assets/fotos/rhuan.jpg` + `CONFIG.photo = true` | Empty. The About card shows the RN chip mark until a portrait (about 900×1125 px) is added. |
-| WhatsApp | `CONFIG.whatsapp` | Empty, no public number. Filled in (digits only, e.g. `5588999999999`), the form opens WhatsApp with the message ready instead of Instagram. |
-| Instagram, LinkedIn, Lattes, Scholar, Linktree | `CONFIG` | From his Linktree and Lattes. |
-| KiCAD coupon | `CONFIG.udemyKicad` | Same link as the Linktree (`couponCode=CUPOM25`, "R$25"). Update when the coupon changes. |
-| Course numbers | `index.html`, courses and hero | 4.5 rating, 28 reviews, 79 students, durations and lesson counts as of December 2026. |
-| Publications and counts | `index.html`, research | From Lattes (15 bibliographic and 20 technical productions). |
-| RN Projects copy | `index.html` | Based on his "Placa de Circuito Eletrônico" post. Confirm wording and add pricing or turnaround only if he wants. |
+| Photo | `assets/fotos/rhuan.jpg` + `CONFIG.photo = true` | Empty. The About card shows the RN mark until a portrait (about 900×1125 px) is added. |
+| WhatsApp | `CONFIG.whatsapp` | Empty, no public number. Filled in (digits only), the form opens WhatsApp with the message ready instead of Instagram. |
+| Lesson levels and format | `index.html`, services | "Ensino fundamental e médio", olympiads and Calculus. Confirm levels, online/in-person and prices with him. |
+| Academic services and process | `index.html`, services and papers section | Based on the user's brief. Confirm the scope (norms such as ABNT, turnaround, pricing). |
+| Numbers | `index.html` | 15 publications, 10 ad hoc reviews, 21 committees, from Lattes (December 2026). |
+| KiCAD coupon | `CONFIG.udemyKicad` | Same link as the Linktree (`couponCode=CUPOM25`). |
 | Testimonials | — | None on purpose. Add only real reviews, with permission. |
 
 ## Run locally
 
-No build step. Serve the folder with any static server and open it:
+No build step. Serve the folder with any static server:
 
 ```bash
 npx serve .
